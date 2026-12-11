@@ -92,6 +92,9 @@ h2::before{content:"> ";color:var(--red);font-family:JB,ui-monospace,monospace;f
 .status.ok{color:#9fe3b8;border-color:#2b5a40}
 .status.rev{color:#a8dcff;border-color:#24496b}
 .status.lock{color:#c6cbe0}
+.rlink{margin-top:auto;font-family:JB,ui-monospace,monospace;font-size:14px;color:var(--red);text-decoration:none}
+.rlink:hover{text-decoration:underline}
+.card .rlink::after{content:'';position:absolute;inset:0}
 .card p{color:#cfd6ea;font-size:15.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
 .tags span{font-size:13px;padding:3px 9px;border-radius:6px;background:#141b38;color:var(--dim)}
@@ -313,16 +316,16 @@ footer p{color:var(--dim)}
 <script>
 {
 const O={blue:{n:'Blue team',c:'var(--blue)',h:'#00d4ff'},off:{n:'Red team (labs)',c:'var(--off)',h:'#00ff88'},cloud:{n:'Cloud',c:'var(--cloud)',h:'#3d7bff'},code:{n:'Code & Linux',c:'var(--code)',h:'#c6ff3d'}};
-const S={ok:['Repo in preparation','ok'],rev:['Write-up in review','rev'],lock:['Confidential','lock']};
+const S={pub:['Report published','ok'],ok:['Repo in preparation','ok'],rev:['Write-up in review','rev'],lock:['Confidential','lock']};
 const M=[
-{o:'blue',t:'APT28 research report',d:"Research report on APT28 built from several threat-intelligence sources: how the group is organised, the tools it is known to use, its kill chain mapped to MITRE ATT&CK, and how organisations can defend against it.",k:['MITRE ATT&CK','Threat intelligence','Kill chain'],s:'rev'},
+{o:'blue',t:'APT28 research report',d:"Research report on APT28 built from several threat-intelligence sources: how the group is organised, the tools it is known to use, its kill chain mapped to MITRE ATT&CK, and how organisations can defend against it.",k:['MITRE ATT&CK','Threat intelligence','Kill chain'],s:'pub',u:'https://github.com/BlackWolfys/security-reports/tree/main/apt28-threat-intel/'},
 {o:'blue',t:'Personal cybersecurity risk management',d:'Built a risk register for my own devices, accounts and data: identified and scored more than 80 risks, implemented the mitigations, and review the register every week as part of my maintenance routine. The register itself stays private.',k:['Risk assessment','Risk register','Mitigation tracking'],s:'lock'},
-{o:'blue',t:'DNV Cyber Challenge',d:'Network traffic analysis (Phishcap) and memory analysis (Bad Memories) challenges, documented in a detailed analysis report: how each flag was found, with evidence and verification.',k:['Wireshark','Volatility','Strings'],s:'rev'},
-{o:'blue',t:'Security report review',d:'Critical summary of a CrowdStrike security report.',k:['Threat intelligence','Analysis'],s:'rev'},
-{o:'off',t:'Pentest CTF lab: "Da Vivian Code"',d:'Full penetration test from host discovery to root in an isolated VirtualBox lab: recon, WordPress enumeration, decoding hidden credentials, SSH access and privilege escalation through a sudo misconfiguration. Delivered as a professional report.',k:['Kali','Nmap','WPScan','Nikto','Metasploit'],s:'rev'},
+{o:'blue',t:'DNV Cyber Challenge',d:'Network traffic analysis (Phishcap) and memory analysis (Bad Memories) challenges, documented in a detailed analysis report: how each flag was found, with evidence and verification.',k:['Wireshark','Volatility','Strings'],s:'pub',u:'https://github.com/BlackWolfys/security-reports/tree/main/dnv-network-memory-analysis/'},
+{o:'blue',t:'Security report review',d:'Critical summary of a CrowdStrike security report.',k:['Threat intelligence','Analysis'],s:'pub',u:'https://github.com/BlackWolfys/security-reports/tree/main/crowdstrike-2026-threat-report-review/'},
+{o:'off',t:'Pentest CTF lab: "Da Vivian Code"',d:'Full penetration test from host discovery to root in an isolated VirtualBox lab: recon, WordPress enumeration, decoding hidden credentials, SSH access and privilege escalation through a sudo misconfiguration. Delivered as a professional report.',k:['Kali','Nmap','WPScan','Nikto','Metasploit'],s:'pub',u:'https://github.com/BlackWolfys/security-reports/tree/main/pentest-da-vivian-code/'},
 {o:'off',t:'Private bug bounty program',d:'Took part in a private bug bounty program in 2026: scope-compliant recon and web and API testing, within the program rate limits and responsible-disclosure rules. Details are confidential.',k:['Recon','Web & API testing','Scope compliance'],s:'lock'},
 {o:'cloud',t:'Terraform on AWS',d:'Provisioned an AWS EC2 instance as Infrastructure as Code, with no secrets in the code.',k:['Terraform','AWS'],s:'ok'},
-{o:'cloud',t:'WordPress on Google Cloud',d:'Deployed WordPress on a Google Cloud VM behind Cloudflare (own domain, SSL, cache rules), then built a 12-month cost model comparing AWS, Google Cloud and Cloudflare.',k:['Google Cloud','Cloudflare','Cost modelling'],s:'ok'},
+{o:'cloud',t:'WordPress on Google Cloud',d:'Deployed WordPress on a Google Cloud VM behind Cloudflare (own domain, SSL, cache rules), then built a 12-month cost model comparing AWS, Google Cloud and Cloudflare.',k:['Google Cloud','Cloudflare','Cost modelling'],s:'pub',u:'https://github.com/BlackWolfys/security-reports/tree/main/cloud-cost-model/'},
 {o:'cloud',t:'Cloud security assessment',d:'Assessed an AWS environment against the Finnish PiTuKri criteria and CIS Benchmarks, including data classification and recommendations. Coursework; details private.',k:['PiTuKri','CIS Benchmarks','AWS'],s:'lock'},
 {o:'code',t:'Linux hardening and automation',d:'Full-disk encryption, firewall and secure boot management. Bash and Python scripts for encrypted backups, download scanning, monthly security checks, update alerts and password audits.',k:['Bash','Python','Firewall','Encryption'],s:'ok'},
 {o:'code',t:'Linux system programming in C',d:'Learning how Linux works under the hood with The Linux Programming Interface: system calls, files, processes and threads, with small exercises written in C.',k:['C','System calls','Linux'],s:'ok'}
@@ -331,7 +334,7 @@ const K=[['SOC fundamentals','var(--blue)',['Security event triage (Wazuh lab)',
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),fl=document.getElementById('filters');
 let cur='all';
-const render=()=>{grid.innerHTML=M.filter(m=>cur==='all'||m.o===cur).map(m=>`<article class="card"><div class="top"><span class="orbit"><span class="dot" style="--c:${O[m.o].c}"></span>${O[m.o].n}</span><span class="status ${S[m.s][1]}">${S[m.s][0]}</span></div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><div class="tags">${m.k.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+const render=()=>{grid.innerHTML=M.filter(m=>cur==='all'||m.o===cur).map(m=>`<article class="card"><div class="top"><span class="orbit"><span class="dot" style="--c:${O[m.o].c}"></span>${O[m.o].n}</span><span class="status ${S[m.s][1]}">${S[m.s][0]}</span></div><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><div class="tags">${m.k.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${m.u?`<a class="rlink" href="${esc(m.u)}" target="_blank" rel="noopener noreferrer">Read the report &rarr;</a>`:''}</article>`).join('');
 fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===cur));};
 fl.innerHTML=[['all','All',null],...Object.entries(O).map(([k,v])=>[k,v.n,v.c])].map(([k,n,c])=>`<button type="button" data-o="${k}">${c?`<span class="dot" style="--c:${c}"></span>`:''}${esc(n)}</button>`).join('');
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.o;render();}});
