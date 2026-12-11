@@ -1,6 +1,6 @@
 # BlackWolfy
 
-Source of [wolfys.me](https://wolfys.me): a single static page (HTML + CSS + JS, no build step, no backend, no forms, no cookies, no trackers, self-hosted fonts, strict Content-Security-Policy).
+Source of [blackwolfys.github.io](https://blackwolfys.github.io): a single static page (HTML + CSS + JS, no build step, no backend, no forms, no cookies, no trackers, self-hosted fonts, strict Content-Security-Policy).
 
 Fonts: Archivo, Inter and JetBrains Mono, SIL Open Font License (see `fonts/`).
 
