@@ -118,7 +118,7 @@ h2::before{content:"> ";color:var(--red);font-family:JB,ui-monospace,monospace;f
 .mods li::before{content:"[ ] ";color:var(--dim)}
 .mods li.ok::before{content:"[✓] ";color:var(--red)}
 .purple b{color:var(--ink)}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
 .skill{border-top:3px solid var(--c);padding-top:16px}
 .skill h3{display:flex;align-items:center;gap:8px}
 .skill ul{margin:12px 0 0;padding:0;list-style:none;color:#cfd6ea}
@@ -317,19 +317,17 @@ const S={ok:['Repo in preparation','ok'],rev:['Write-up in review','rev'],lock:[
 const M=[
 {o:'blue',t:'APT28 research report',d:"Research report on APT28 built from several threat-intelligence sources: how the group is organised, the tools it is known to use, its kill chain mapped to MITRE ATT&CK, and how organisations can defend against it.",k:['MITRE ATT&CK','Threat intelligence','Kill chain'],s:'rev'},
 {o:'blue',t:'Personal cybersecurity risk management',d:'Built a risk register for my own devices, accounts and data: identified and scored more than 80 risks, implemented the mitigations, and review the register every week as part of my maintenance routine. The register itself stays private.',k:['Risk assessment','Risk register','Mitigation tracking'],s:'lock'},
-{o:'blue',t:'Memory forensics report',d:'Investigated a memory image with Volatility (pstree, filescan, mftscan, strings), recovered hidden artefacts and wrote the forensic report.',k:['Volatility','Report writing'],s:'rev'},
 {o:'blue',t:'DNV Cyber Challenge',d:'Network traffic analysis (Phishcap) and memory analysis (Bad Memories) challenges, documented in a detailed analysis report: how each flag was found, with evidence and verification.',k:['Wireshark','Volatility','Strings'],s:'rev'},
 {o:'blue',t:'Security report review',d:'Critical summary of a CrowdStrike security report.',k:['Threat intelligence','Analysis'],s:'rev'},
 {o:'off',t:'Pentest CTF lab: "Da Vivian Code"',d:'Full penetration test from host discovery to root in an isolated VirtualBox lab: recon, WordPress enumeration, decoding hidden credentials, SSH access and privilege escalation through a sudo misconfiguration. Delivered as a professional report.',k:['Kali','Nmap','WPScan','Nikto','Metasploit'],s:'rev'},
-{o:'off',t:'Private bug bounty program',d:'Took part in a private bug bounty program in 2026: scope-compliant recon, web and API testing and static Android app analysis, within the program rate limits and responsible-disclosure rules. Details are confidential.',k:['Web & API testing','Android static analysis','Scope compliance'],s:'lock'},
+{o:'off',t:'Private bug bounty program',d:'Took part in a private bug bounty program in 2026: scope-compliant recon and web and API testing, within the program rate limits and responsible-disclosure rules. Details are confidential.',k:['Recon','Web & API testing','Scope compliance'],s:'lock'},
 {o:'cloud',t:'Terraform on AWS',d:'Provisioned an AWS EC2 instance as Infrastructure as Code, with no secrets in the code.',k:['Terraform','AWS'],s:'ok'},
 {o:'cloud',t:'WordPress on Google Cloud',d:'Deployed WordPress on a Google Cloud VM behind Cloudflare (own domain, SSL, cache rules), then built a 12-month cost model comparing AWS, Google Cloud and Cloudflare.',k:['Google Cloud','Cloudflare','Cost modelling'],s:'ok'},
 {o:'cloud',t:'Cloud security assessment',d:'Assessed an AWS environment against the Finnish PiTuKri criteria and CIS Benchmarks, including data classification and recommendations. Coursework; details private.',k:['PiTuKri','CIS Benchmarks','AWS'],s:'lock'},
 {o:'code',t:'Linux hardening and automation',d:'Full-disk encryption, firewall and secure boot management. Bash and Python scripts for encrypted backups, download scanning, monthly security checks, update alerts and password audits.',k:['Bash','Python','Firewall','Encryption'],s:'ok'},
-{o:'code',t:'Linux system programming in C',d:'Exercises from The Linux Programming Interface, for example showing that pthread_join() on the calling thread fails with EDEADLK, and preventing it with pthread_equal().',k:['C','POSIX threads','Linux'],s:'ok'},
-{o:'code',t:'Databases and back end',d:'Oracle PL/SQL (packages, triggers for auditing, dynamic SQL, roles and transactions), PHP with MySQL and AJAX, and Java with JDBC.',k:['PL/SQL','PHP','MySQL','Java'],s:'ok'}
+{o:'code',t:'Linux system programming in C',d:'Learning how Linux works under the hood with The Linux Programming Interface: system calls, files, processes and threads, with small exercises written in C.',k:['C','System calls','Linux'],s:'ok'}
 ];
-const K=[['Languages','var(--code)',['Bash','C','SQL, PL/SQL','Java','PHP']],['Security tools','var(--blue)',['Wireshark','Volatility','Nmap','Metasploit','WPScan, Nikto','MITRE ATT&CK']],['Cloud and infrastructure','var(--cloud)',['AWS','Microsoft Azure, Entra ID','Google Cloud','Cloudflare','Terraform']],['Platforms','var(--off)',['Kali Linux','Linux, Windows','TryHackMe','Hack The Box','Git, GitHub']]];
+const K=[['SOC fundamentals','var(--blue)',['Security event triage (Wazuh lab)','Phishing analysis','Log analysis','Incident timelines and reporting','Vulnerability disclosure']],['Networking and systems','var(--cloud)',['OSI model','TCP/IP','Windows and Linux administration basics','Active Directory basics']],['Languages','var(--code)',['Bash','C','SQL, PL/SQL','Java','PHP']],['Security tools','var(--blue)',['Wireshark','Volatility','Nmap','Metasploit','WPScan, Nikto','MITRE ATT&CK']],['Cloud and infrastructure','var(--cloud)',['AWS','Microsoft Azure, Entra ID','Google Cloud','Cloudflare','Terraform']],['Platforms','var(--off)',['Kali Linux','Linux, Windows','TryHackMe','Hack The Box','Git, GitHub']]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),fl=document.getElementById('filters');
 let cur='all';
